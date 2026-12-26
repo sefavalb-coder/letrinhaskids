@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#7C5CFF">
+<title>Letrinhas no Celular — Pintar por Letras e Atividades</title>
+<meta name="description" content="Plataforma infantil interativa: pinte desenhos fofos tocando nas letras das cores e brinque com atividades de letras, números e sílabas.">
+<style>
+:root{
+  --ink:#3a2e4f; --muted:#7a6f92; --purple:#7c5cff; --purple-d:#5f3fe0;
+  --pink:#ff7aa8; --teal:#22b8a6; --sun:#ffb703; --card:#ffffff;
+  --radius:24px; --shadow:0 10px 28px rgba(58,46,79,.16);
+  --font:"Baloo 2","Comic Sans MS","Chalkboard SE","Segoe UI Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font); color:var(--ink); min-height:100dvh;
+  background:
+    radial-gradient(560px 320px at 110% -60px, #ffe3ef 0, transparent 60%),
+    radial-gradient(520px 340px at -120px 8%, #d9f4ff 0, transparent 60%),
+    linear-gradient(180deg,#fff7e8 0%,#fff1f6 55%,#eef6ff 100%);
+  touch-action:manipulation; overscroll-behavior-y:none;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+#app{max-width:520px;margin:0 auto;padding:0 14px calc(20px + env(safe-area-inset-bottom));position:relative}
+
+/* ---------- topo ---------- */
+.topbar{display:flex;align-items:center;gap:10px;padding:14px 2px 8px;position:sticky;top:0;z-index:30;
+  background:linear-gradient(180deg,rgba(255,247,232,.96),rgba(255,247,232,.82) 75%,transparent);backdrop-filter:blur(4px)}
+.icon-btn{width:48px;height:48px;flex:0 0 48px;border-radius:16px;background:var(--card);box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--purple-d)}
+.icon-btn:active{transform:scale(.94)}
+.logo{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.logo-badge{width:46px;height:46px;flex:0 0 46px;border-radius:15px;background:linear-gradient(135deg,var(--purple),var(--pink));
+  display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.logo-name{font-weight:800;font-size:19px;line-height:1.05;letter-spacing:.2px}
+.logo-sub{font-size:12px;color:var(--muted);font-weight:700}
+.stars-pill{display:flex;align-items:center;gap:6px;background:#fff3cf;border:2px solid #ffd93d;border-radius:999px;
+  padding:7px 13px;font-weight:800;font-size:16px;box-shadow:var(--shadow)}
+.stars-pill svg{width:20px;height:20px}
+
+/* ---------- telas ---------- */
+.screen{display:none;animation:fadeUp .35s ease both}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:30px;margin:10px 2px 4px;line-height:1.12}
+h2{font-size:22px;margin:18px 2px 10px}
+.sub{color:var(--muted);font-weight:700;margin:0 2px 14px;font-size:15px;line-height:1.4}
+
+/* ---------- home ---------- */
+.hero{background:linear-gradient(135deg,#7c5cff,#ff7aa8 70%,#ffb703);border-radius:30px;color:#fff;
+  padding:20px 20px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-top:6px}
+.hero h1{color:#fff;margin:0 0 6px;font-size:32px;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.hero p{margin:0;font-weight:700;font-size:15px;line-height:1.45;max-width:78%}
+.hero-art{position:absolute;right:-8px;bottom:-14px;width:148px;height:148px;opacity:.98;pointer-events:none}
+.hero-progress{max-width:calc(100% - 112px);margin-top:14px;background:rgba(255,255,255,.22);border-radius:16px;padding:10px 12px;font-weight:800;font-size:14px;position:relative;z-index:1}
+.big-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.big-card{background:var(--card);border-radius:26px;padding:18px 14px 16px;text-align:left;box-shadow:var(--shadow);
+  border:3px solid transparent;transition:transform .15s}
+.big-card:active{transform:scale(.97)}
+.big-card .art{height:86px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.big-card .art svg{height:86px;width:auto}
+.big-card h3{margin:0 0 4px;font-size:19px;line-height:1.15}
+.big-card p{margin:0;color:var(--muted);font-weight:700;font-size:13px;line-height:1.35}
+.big-card.paint{border-color:#ffd6e7}.big-card.act{border-color:#c9ecff}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{background:#fff;border-radius:999px;padding:8px 13px;font-weight:800;font-size:13px;box-shadow:0 4px 14px rgba(58,46,79,.10)}
+.draw-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.draw-thumb{background:#fff;border-radius:20px;padding:6px;box-shadow:0 6px 18px rgba(58,46,79,.12);position:relative}
+.draw-thumb svg{width:100%;height:auto;display:block;border-radius:14px}
+.draw-thumb span{display:block;text-align:center;font-weight:800;font-size:12px;padding:5px 0 3px}
+.done-badge{position:absolute;top:2px;right:2px;width:26px;height:26px;border-radius:50%;background:#37c978;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;box-shadow:var(--shadow);z-index:2}
+.danger-link{display:block;margin:26px auto 4px;color:#c0392b;font-weight:800;font-size:14px;padding:12px 18px;
+  background:#fff;border-radius:999px;box-shadow:0 4px 14px rgba(58,46,79,.10)}
+
+/* ---------- galeria ---------- */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g-card{background:#fff;border-radius:26px;padding:10px;box-shadow:var(--shadow);text-align:left;position:relative;transition:transform .15s}
+.g-card:active{transform:scale(.97)}
+.g-card svg{width:100%;height:auto;display:block;border-radius:18px;background:#fff}
+.g-card h3{margin:9px 4px 2px;font-size:17px}
+.g-card p{margin:0 4px 6px;color:var(--muted);font-weight:700;font-size:13px}
+
+/* ---------- pintura ---------- */
+.paint-head{display:flex;align-items:center;gap:10px;margin-top:4px}
+.paint-head h1{flex:1;font-size:24px;margin:0}
+.mode-toggle{display:flex;background:#fff;border-radius:999px;padding:4px;box-shadow:var(--shadow);margin:12px 0 10px}
+.mode-toggle button{flex:1;padding:11px 6px;border-radius:999px;font-weight:800;font-size:15px;color:var(--muted)}
+.mode-toggle button.on{background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;box-shadow:0 4px 12px rgba(124,92,255,.4)}
+.progress-wrap{background:#fff;border-radius:999px;height:26px;box-shadow:inset 0 2px 6px rgba(58,46,79,.15);position:relative;overflow:hidden;margin-bottom:10px}
+.progress-fill{height:100%;width:0%;border-radius:999px;background:repeating-linear-gradient(45deg,#37c978 0 14px,#2fb56a 14px 28px);transition:width .45s ease}
+.progress-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:var(--ink)}
+.viewport{position:relative;background:#fff;border-radius:28px;box-shadow:var(--shadow);overflow:hidden;
+  aspect-ratio:1/1;max-height:52dvh;margin:0 auto;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.stage svg{width:100%;height:100%;display:block}
+.region{stroke:#3a2e4f;stroke-width:6;stroke-linejoin:round;stroke-linecap:round;cursor:pointer;transition:fill .25s}
+.region.shake{animation:shake .45s ease;transform-box:fill-box;transform-origin:center}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.region.pop{animation:pop .4s ease;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
+.letter{font-family:var(--font);font-weight:900;fill:#3a2e4f;text-anchor:middle;dominant-baseline:central;pointer-events:none;transition:opacity .4s}
+.letter.done{opacity:.14}
+.deco{pointer-events:none}
+.zoom-bar{display:flex;gap:6px;justify-content:flex-end;align-items:center;margin:0 0 8px}
+.zoom-bar button{width:44px;height:42px;border-radius:15px;background:rgba(255,255,255,.95);box-shadow:var(--shadow);
+  font-size:21px;font-weight:900;color:var(--purple-d);display:flex;align-items:center;justify-content:center}
+.zoom-bar button:active{transform:scale(.92)}
+.zoom-bar .zoom-reset{width:auto;padding:0 12px;font-size:13px}
+.feedback{min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;
+  font-size:16px;line-height:1.3;padding:8px 10px;margin:8px 0 2px;background:#fff;border-radius:18px;box-shadow:0 6px 18px rgba(58,46,79,.10)}
+.feedback.good{background:#e6f9ee;color:#177245}
+.feedback.try{background:#fff4e0;color:#8a5a00}
+.palette{display:flex;gap:10px;overflow-x:auto;padding:12px 4px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.palette::-webkit-scrollbar{display:none}
+.swatch{flex:0 0 auto;width:62px;text-align:center}
+.swatch .dot{width:56px;height:56px;margin:0 auto;border-radius:50%;border:4px solid #fff;box-shadow:0 5px 14px rgba(58,46,79,.28);
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:21px;color:rgba(58,46,79,.85);transition:transform .15s}
+.swatch.sel .dot{transform:scale(1.16);border-color:var(--ink)}
+.swatch span{display:block;font-size:11px;font-weight:800;color:var(--muted);margin-top:4px;line-height:1.1}
+.swatch.hint .dot{animation:hintPulse .55s ease 3}
+@keyframes hintPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.28)}}
+.paint-actions{display:flex;gap:10px;margin-top:6px}
+.btn{flex:1;padding:15px 10px;border-radius:18px;font-weight:900;font-size:15px;background:#fff;box-shadow:var(--shadow);color:var(--ink)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff}
+.btn.teal{background:var(--teal);color:#fff}
+.legend{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:14px;margin-top:14px}
+.legend h3{margin:0 0 10px;font-size:16px}
+.legend-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.legend-item{display:flex;flex-direction:column;align-items:center;gap:3px;background:#faf7ff;border-radius:14px;padding:8px 2px}
+.legend-item .dot{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 8px rgba(58,46,79,.25);
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:rgba(58,46,79,.85)}
+.legend-item span{font-size:11px;font-weight:800;color:var(--muted)}
+.legend p{margin:10px 0 0;font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.45}
+
+/* ---------- atividades ---------- */
+.act-cards{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.act-card{display:flex;align-items:center;gap:14px;background:#fff;border-radius:26px;padding:16px;box-shadow:var(--shadow);text-align:left;width:100%}
+.act-card:active{transform:scale(.98)}
+.act-ico{width:72px;height:72px;flex:0 0 72px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:30px;color:#fff}
+.act-card h3{margin:0 0 3px;font-size:19px}
+.act-card p{margin:0;color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.35}
+.round-dots{display:flex;gap:7px;justify-content:center;margin:12px 0 4px}
+.round-dots i{width:14px;height:14px;border-radius:50%;background:#e3dcf5;display:block}
+.round-dots i.on{background:var(--sun);box-shadow:0 0 0 3px #fff3cf}
+.round-dots i.done{background:#37c978}
+.prompt-card{background:#fff;border-radius:28px;box-shadow:var(--shadow);padding:22px 16px;text-align:center;margin-top:10px}
+.prompt-card .ask{font-weight:800;color:var(--muted);font-size:15px;margin:0 0 8px}
+.prompt-big{font-size:64px;font-weight:900;line-height:1.05;color:var(--purple-d)}
+.prompt-big .blank{color:var(--pink);letter-spacing:2px}
+.prompt-hint{color:var(--muted);font-weight:700;font-size:14px;margin-top:8px}
+.count-stage{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:8px 0 2px;max-width:340px;margin:0 auto}
+.count-stage svg{width:52px;height:52px}
+.options{display:grid;gap:12px;margin-top:16px}
+.options.cols2{grid-template-columns:1fr 1fr}
+.options.cols3{grid-template-columns:repeat(3,1fr)}
+.opt{background:#fff;border:4px solid #eee7ff;border-radius:24px;padding:18px 6px;font-size:38px;font-weight:900;
+  box-shadow:var(--shadow);color:var(--ink);transition:transform .15s,border-color .15s,background .15s;min-height:92px}
+.opt:active{transform:scale(.96)}
+.opt.correct{background:#e6f9ee;border-color:#37c978;color:#177245;animation:pop .45s ease}
+.opt.wrong{animation:shake .45s ease;border-color:#ffd0a8;background:#fff8ef}
+.opt.dim{opacity:.45}
+.end-card{background:#fff;border-radius:30px;box-shadow:var(--shadow);padding:28px 20px;text-align:center;margin-top:18px}
+.end-card .trophy{width:110px;height:110px;margin:0 auto 6px}
+.end-card h2{margin:6px 0 6px;font-size:27px}
+.end-card p{color:var(--muted);font-weight:700;margin:0 0 18px;line-height:1.45}
+.end-stars{display:flex;justify-content:center;gap:6px;margin:10px 0 4px}
+.end-stars svg{width:44px;height:44px;animation:starIn .5s ease both}
+.end-stars svg:nth-child(2){animation-delay:.15s}.end-stars svg:nth-child(3){animation-delay:.3s}
+@keyframes starIn{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+
+/* ---------- drawer de cores ---------- */
+.overlay{position:fixed;inset:0;background:rgba(58,46,79,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:#fffdf8;z-index:70;overflow-y:auto;
+  transform:translateX(-105%);transition:transform .35s cubic-bezier(.3,.9,.3,1);box-shadow:12px 0 40px rgba(58,46,79,.3);
+  padding:18px 16px calc(20px + env(safe-area-inset-bottom));border-radius:0 28px 28px 0}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.drawer-head h2{margin:0;font-size:21px}
+.drawer .nav-btn{display:flex;width:100%;align-items:center;gap:10px;padding:13px 12px;border-radius:16px;font-weight:800;font-size:16px;text-align:left}
+.drawer .nav-btn:active{background:#f3efff}
+.drawer h3{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:18px 4px 8px}
+.color-row{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:18px;text-align:left;border:3px solid transparent}
+.color-row:active{background:#f3efff}
+.color-row.sel{border-color:var(--purple);background:#f6f2ff}
+.color-row .dot{width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 10px rgba(58,46,79,.28)}
+.color-row .cname{flex:1;font-weight:800;font-size:16px}
+.color-row .ccode{width:38px;height:38px;border-radius:12px;background:var(--ink);color:#fff;font-weight:900;font-size:18px;
+  display:flex;align-items:center;justify-content:center}
+.drawer .note{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.5;margin:12px 4px 0}
+
+/* ---------- parabéns / confete ---------- */
+.modal-wrap{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(58,46,79,.45)}
+.modal-wrap.open{display:flex}
+.modal{background:#fff;border-radius:32px;padding:28px 22px;text-align:center;max-width:380px;width:100%;box-shadow:var(--shadow);animation:pop .4s ease}
+.modal h2{font-size:28px;margin:8px 0 6px}
+.modal p{color:var(--muted);font-weight:700;line-height:1.45;margin:0 0 18px}
+.modal .btn{width:100%;margin-top:10px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.confetti-bit{position:absolute;top:-16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110dvh) rotate(720deg);opacity:.15}}
+.spark{position:fixed;pointer-events:none;z-index:95;animation:sparkFly .8s ease-out forwards}
+@keyframes sparkFly{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(120deg);opacity:0}}
+.footer-note{text-align:center;color:var(--muted);font-weight:700;font-size:12px;margin:26px 10px 0;line-height:1.5}
+@media (max-width:360px){.hero h1{font-size:27px}.prompt-big{font-size:52px}.opt{font-size:32px;min-height:82px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <button class="icon-btn" id="btnMenu" aria-label="Abrir menu de cores">&#9776;</button>
+    <div class="logo">
+      <div class="logo-badge" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#FFD93D" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <div class="logo-name">Letrinhas no Celular</div>
+        <div class="logo-sub">pintar &bull; letras &bull; brincar</div>
+      </div>
+    </div>
+    <div class="stars-pill" id="starsPill" aria-label="Estrelas ganhas"></div>
+  </header>
+
+  <!-- HOME -->
+  <main class="screen" id="screen-home">
+    <section class="hero">
+      <h1>Oi! Vamos brincar com as letrinhas?</h1>
+      <p>Toque nas partes do desenho e pinte com a cor da letra. Depois, brinque nas atividades e ganhe estrelas!</p>
+      <svg class="hero-art" viewBox="0 0 160 160" aria-hidden="true">
+        <circle cx="82" cy="88" r="52" fill="#fff"/>
+        <path d="M42 58 L34 18 L72 40 Z" fill="#fff"/><path d="M122 58 L130 18 L92 40 Z" fill="#fff"/>
+        <path d="M46 52 L41 30 L62 42 Z" fill="#FF8FAB"/><path d="M118 52 L123 30 L102 42 Z" fill="#FF8FAB"/>
+        <circle cx="64" cy="84" r="6" fill="#3a2e4f"/><circle cx="100" cy="84" r="6" fill="#3a2e4f"/>
+        <ellipse cx="82" cy="99" rx="7" ry="5" fill="#FF7AA8"/>
+        <path d="M82 104 q0 8 -10 8 M82 104 q0 8 10 8" stroke="#3a2e4f" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="48" cy="99" r="8" fill="#FFC2D4"/><circle cx="116" cy="99" r="8" fill="#FFC2D4"/>
+      </svg>
+      <div class="hero-progress" id="heroProgress"></div>
+    </section>
+
+    <div class="big-cards">
+      <button class="big-card paint" id="cardPaint">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 120 100"><circle cx="60" cy="52" r="38" fill="#FFD93D" stroke="#3a2e4f" stroke-width="5"/><path d="M32 32 L26 8 L50 22 Z" fill="#FF9F45" stroke="#3a2e4f" stroke-width="5" stroke-linejoin="round"/><path d="M88 32 L94 8 L70 22 Z" fill="#FF9F45" stroke="#3a2e4f" stroke-width="5" stroke-linejoin="round"/><circle cx="47" cy="50" r="4.5" fill="#3a2e4f"/><circle cx="73" cy="50" r="4.5" fill="#3a2e4f"/><path d="M52 66 q8 7 16 0" stroke="#3a2e4f" stroke-width="4.5" fill="none" stroke-linecap="round"/><text x="60" y="40" text-anchor="middle" font-size="17" font-weight="900" fill="#3a2e4f">A</text></svg>
+        </div>
+        <h3>Pintar por Letras</h3>
+        <p>7 desenhos fofos para colorir tocando na tela.</p>
+      </button>
+      <button class="big-card act" id="cardAct">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 120 100"><rect x="10" y="22" width="42" height="42" rx="12" fill="#4DA3FF" stroke="#3a2e4f" stroke-width="5"/><text x="31" y="53" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">B</text><rect x="62" y="12" width="42" height="42" rx="12" fill="#FF8FAB" stroke="#3a2e4f" stroke-width="5"/><text x="83" y="43" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">3</text><rect x="38" y="56" width="46" height="38" rx="12" fill="#5BCB77" stroke="#3a2e4f" stroke-width="5"/><text x="61" y="83" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">LA</text></svg>
+        </div>
+        <h3>Atividades</h3>
+        <p>Letras, contagem e sílabas com estrelas.</p>
+      </button>
+    </div>
+
+    <div class="chip-row">
+      <span class="chip">Funciona sem internet</span>
+      <span class="chip">Feito para dedinhos</span>
+      <span class="chip">Sem pressa, sem errar feio</span>
+    </div>
+
+    <h2>Desenhos para pintar</h2>
+    <div class="draw-strip" id="homeStrip"></div>
+
+    <button class="danger-link" id="btnResetAllHome">Zerar meu progresso</button>
+    <p class="footer-note">Kit Alfabetização + Caligrafia &bull; Plataforma interativa<br>Para crianças em fase de alfabetização, com um adulto por perto.</p>
+  </main>
+
+  <!-- GALERIA -->
+  <main class="screen" id="screen-gallery">
+    <h1>Escolha um desenho</h1>
+    <p class="sub">Cada parte tem uma letra. A letra mostra a cor certinha para pintar!</p>
+    <div class="gallery" id="gallery"></div>
+  </main>
+
+  <!-- PINTURA -->
+  <main class="screen" id="screen-paint">
+    <div class="paint-head">
+      <button class="icon-btn" id="btnBackGallery" aria-label="Voltar para os desenhos">&#8592;</button>
+      <h1 id="paintTitle">Desenho</h1>
+      <button class="icon-btn" id="btnColors" aria-label="Abrir lista de cores" style="width:auto;flex:0 0 auto;padding:0 14px;font-size:14px">Cores</button>
+    </div>
+    <div class="mode-toggle" role="tablist" aria-label="Modo de pintura">
+      <button id="modeGuided" class="on">Modo guiado (letra = cor)</button>
+      <button id="modeFree">Modo livre</button>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div><div class="progress-label" id="progressLabel"></div></div>
+    <div class="zoom-bar" aria-label="Controles de zoom">
+      <span style="margin-right:auto;font-weight:800;color:var(--muted);font-size:13px">Ampliar: botões ou pinça com 2 dedinhos</span>
+      <button id="zoomOut" aria-label="Diminuir zoom">&minus;</button>
+      <button id="zoomIn" aria-label="Aumentar zoom">+</button>
+      <button class="zoom-reset" id="zoomReset" aria-label="Voltar zoom ao normal">Zoom 100%</button>
+    </div>
+    <div class="viewport" id="viewport">
+      <div class="stage" id="stage"></div>
+    </div>
+    <div class="feedback" id="feedback">Escolha uma cor embaixo e toque numa parte do desenho.</div>
+    <div class="palette" id="palette" aria-label="Paleta de cores"></div>
+    <div class="paint-actions">
+      <button class="btn" id="btnRestartDraw">Recomeçar desenho</button>
+      <button class="btn teal" id="btnNextDraw">Outro desenho</button>
+    </div>
+    <section class="legend">
+      <h3>Tabela das letras e cores</h3>
+      <div class="legend-grid" id="legendGrid"></div>
+      <p>Quase toda letra é a primeira da cor: <b>A</b> de Amarelo, <b>V</b> de Verde, <b>R</b> de Rosa.
+      Para não confundir, usamos <b>Z</b> de a<b>Z</b>ul, <b>X</b> de ro<b>X</b>o e <b>E</b> de v<b>E</b>rmelho.
+      Dica: aperte <b>+</b> ou junte dois dedinhos para ampliar e arraste para mover o desenho.</p>
+    </section>
+  </main>
+
+  <!-- ATIVIDADES (menu) -->
+  <main class="screen" id="screen-activities">
+    <h1>Atividades</h1>
+    <p class="sub">Brinque, acerte e junte estrelas. Se errar, não tem problema: tente de novo!</p>
+    <div class="act-cards">
+      <button class="act-card" data-act="letra">
+        <div class="act-ico" style="background:linear-gradient(135deg,#4da3ff,#7c5cff)">B</div>
+        <div><h3>Toque na letra certa</h3><p>Veja a letra pedida e toque nela entre as opções.</p></div>
+      </button>
+      <button class="act-card" data-act="conta">
+        <div class="act-ico" style="background:linear-gradient(135deg,#ff7aa8,#ffb703)">3</div>
+        <div><h3>Conte os objetos</h3><p>Conte as estrelinhas e toque no número certo.</p></div>
+      </button>
+      <button class="act-card" data-act="silaba">
+        <div class="act-ico" style="background:linear-gradient(135deg,#22b8a6,#5bcb77);font-size:24px">LA</div>
+        <div><h3>Complete a sílaba</h3><p>BO__ vira BOLA! Escolha a sílaba que completa a palavra.</p></div>
+      </button>
+    </div>
+  </main>
+
+  <!-- ATIVIDADE (jogo) -->
+  <main class="screen" id="screen-game">
+    <div class="paint-head">
+      <button class="icon-btn" id="btnBackAct" aria-label="Voltar para atividades">&#8592;</button>
+      <h1 id="gameTitle">Atividade</h1>
+    </div>
+    <div class="round-dots" id="roundDots"></div>
+    <div id="gameArea"></div>
+  </main>
+</div>
+
+<!-- DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Menu e lista de cores">
+  <div class="drawer-head">
+    <h2>Menu</h2>
+    <button class="icon-btn" id="btnCloseDrawer" aria-label="Fechar menu">&#10005;</button>
+  </div>
+  <button class="nav-btn" data-nav="home">Início</button>
+  <button class="nav-btn" data-nav="gallery">Pintar por Letras</button>
+  <button class="nav-btn" data-nav="activities">Atividades</button>
+  <h3>Cores e suas letras</h3>
+  <div id="drawerColors"></div>
+  <p class="note">Toque numa cor para escolher o pincel. No desenho, cada parte mostra a letra da cor certa.</p>
+  <h3>Progresso</h3>
+  <button class="nav-btn" id="btnResetAllDrawer" style="color:#c0392b">Zerar progresso e estrelas</button>
+</aside>
+
+<!-- PARABÉNS -->
+<div class="modal-wrap" id="modalWrap">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="end-stars" id="modalStars"></div>
+    <h2 id="modalTitle">Parabéns!</h2>
+    <p id="modalText">Você completou o desenho!</p>
+    <button class="btn primary" id="modalNext">Pintar outro desenho</button>
+    <button class="btn" id="modalStay">Continuar vendo este</button>
+  </div>
+</div>
+<div id="confetti"></div>
+
+<script>
+"use strict";
+/* ================= dados ================= */
+var COLORS = [
+  {code:"A", name:"Amarelo",  hex:"#FFD93D"},
+  {code:"Z", name:"Azul",     hex:"#4DA3FF"},
+  {code:"V", name:"Verde",    hex:"#5BCB77"},
+  {code:"R", name:"Rosa",     hex:"#FF8FAB"},
+  {code:"X", name:"Roxo",     hex:"#9B7EDE"},
+  {code:"L", name:"Laranja",  hex:"#FF9F45"},
+  {code:"E", name:"Vermelho", hex:"#FF5A5A"},
+  {code:"M", name:"Marrom",   hex:"#B07D4F"},
+  {code:"C", name:"Cinza",    hex:"#B8C0CC"},
+  {code:"B", name:"Branco",   hex:"#FFFFFF"}
+];
+var COLOR_BY_CODE = {};
+COLORS.forEach(function(c){ COLOR_BY_CODE[c.code]=c; });
+
+/* Desenhos 100% originais em SVG. Cada região: [id, letraDaCor, forma, letraX, letraY, tamanhoLetra] */
+var STAR = "M0 -26 L7 -9 L25 -8 L11 3 L15 21 L0 11 L-15 21 L-11 3 L-25 -8 L-7 -9 Z";
+var HEART = "M0 16 C-24 -6 -36 -18 -21 -31 C-11 -39 0 -31 0 -20 C0 -31 11 -39 21 -31 C36 -18 24 -6 0 16 Z";
+var DRAWINGS = [
+{ id:"gatinho", name:"Gatinho Fofo", regions:[
+  ["ceu","Z",'<rect x="8" y="8" width="384" height="384" rx="36"/>',46,46,24],
+  ["sol","A",'<circle cx="324" cy="72" r="40"/>',324,72,26],
+  ["nuvem","B",'<ellipse cx="102" cy="64" rx="48" ry="25"/>',102,64,24],
+  ["grama","V",'<path d="M8 332 Q100 302 200 332 T392 332 L392 392 L8 392 Z"/>',50,366,22],
+  ["borboleta1","X",'<ellipse cx="62" cy="170" rx="21" ry="15" transform="rotate(-28 62 170)"/>',62,170,15],
+  ["borboleta2","R",'<ellipse cx="98" cy="170" rx="21" ry="15" transform="rotate(28 98 170)"/>',98,170,15],
+  ["orelha-e","L",'<path d="M130 160 L112 82 L188 118 Z"/>',132,146,17],
+  ["orelha-d","L",'<path d="M270 160 L288 82 L212 118 Z"/>',268,146,17],
+  ["corpo","L",'<ellipse cx="200" cy="352" rx="86" ry="48"/>',138,340,20],
+  ["cabeca","L",'<circle cx="200" cy="216" r="94"/>',200,150,26],
+  ["orelha-int-e","R",'<path d="M138 138 L130 102 L166 120 Z"/>',142,122,14],
+  ["orelha-int-d","R",'<path d="M262 138 L270 102 L234 120 Z"/>',258,122,14],
+  ["focinho","B",'<ellipse cx="200" cy="260" rx="54" ry="37"/>',200,284,19],
+  ["bochecha-e","R",'<circle cx="130" cy="248" r="17"/>',130,248,15],
+  ["bochecha-d","R",'<circle cx="270" cy="248" r="17"/>',270,248,15],
+  ["coleira","E",'<path d="M146 298 Q200 326 254 298 L254 318 Q200 346 146 318 Z"/>',168,316,15],
+  ["sino","A",'<circle cx="200" cy="328" r="15"/>',200,328,14],
+  ["barriga","B",'<ellipse cx="200" cy="368" rx="46" ry="27"/>',200,368,19],
+  ["flor1","R",'<circle cx="52" cy="316" r="16"/>',52,316,15],
+  ["flor2","X",'<circle cx="350" cy="316" r="16"/>',350,316,15]
+], deco:'<circle cx="166" cy="212" r="9" fill="#3a2e4f"/><circle cx="234" cy="212" r="9" fill="#3a2e4f"/><circle cx="169" cy="209" r="3" fill="#fff"/><circle cx="237" cy="209" r="3" fill="#fff"/><ellipse cx="200" cy="242" rx="12" ry="9" fill="#e75480"/><path d="M200 251 q0 10 -13 10 M200 251 q0 10 13 10" stroke="#3a2e4f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M96 240 L58 232 M98 258 L62 262 M304 240 L342 232 M302 258 L338 262" stroke="#3a2e4f" stroke-width="4" stroke-linecap="round"/><path d="M176 132 q4 14 0 26 M200 128 q4 14 0 26 M224 132 q4 14 0 26" stroke="#3a2e4f" stroke-width="5" fill="none" stroke-linecap="round" opacity=".45"/><ellipse cx="80" cy="170" rx="6" ry="17" fill="#3a2e4f"/><circle cx="52" cy="316" r="6" fill="#FFD93D"/><circle cx="350" cy="316" r="6" fill="#FFD93D"/>'},
+
+{ id:"casa", name:"Casinha com Sol", regions:[
+  ["ceu","Z",'<rect x="8" y="8" width="384" height="384" rx="36"/>',200,42,22],
+  ["sol","A",'<circle cx="64" cy="66" r="37"/>',64,44,20],
+  ["nuvem","B",'<ellipse cx="298" cy="62" rx="55" ry="26"/>',298,62,24],
+  ["grama","V",'<path d="M8 320 Q110 296 210 320 T392 320 L392 392 L8 392 Z"/>',52,362,22],
+  ["chamine","M",'<rect x="248" y="94" width="36" height="62" rx="9"/>',266,116,17],
+  ["parede","R",'<rect x="118" y="196" width="164" height="128" rx="14"/>',136,300,20],
+  ["telhado","E",'<path d="M94 208 L200 116 L306 208 Q200 182 94 208 Z"/>',200,166,26],
+  ["porta","M",'<path d="M178 324 L178 260 a22 22 0 0 1 44 0 L222 324 Z"/>',200,302,20],
+  ["janela-e","Z",'<rect x="132" y="228" width="38" height="38" rx="10"/>',151,247,19],
+  ["janela-d","Z",'<rect x="230" y="228" width="38" height="38" rx="10"/>',249,247,19],
+  ["tronco","M",'<rect x="322" y="256" width="21" height="68" rx="9"/>',332,302,15],
+  ["copa","V",'<circle cx="332" cy="212" r="47"/>',332,212,26],
+  ["arbusto","V",'<ellipse cx="94" cy="322" rx="42" ry="25"/>',94,322,20],
+  ["caminho","C",'<path d="M180 392 L191 324 L209 324 L228 392 Z"/>',204,370,18],
+  ["flor1","R",'<circle cx="142" cy="354" r="14"/>',142,354,14],
+  ["flor2","X",'<circle cx="272" cy="354" r="14"/>',272,354,14]
+], deco:'<path d="M151 228 v38 M132 247 h38 M249 228 v38 M230 247 h38" stroke="#3a2e4f" stroke-width="4"/><circle cx="213" cy="288" r="5" fill="#FFD93D"/><circle cx="312" cy="196" r="8" fill="#FF5A5A"/><circle cx="350" cy="228" r="8" fill="#FF5A5A"/><circle cx="338" cy="188" r="8" fill="#FF5A5A"/><circle cx="54" cy="60" r="4" fill="#3a2e4f"/><circle cx="74" cy="60" r="4" fill="#3a2e4f"/><path d="M54 74 q10 8 20 0" stroke="#3a2e4f" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="142" cy="354" r="5" fill="#FFD93D"/><circle cx="272" cy="354" r="5" fill="#FFD93D"/>'},
+
+{ id:"peixe", name:"Peixinho no Mar", regions:[
+  ["mar","Z",'<rect x="8" y="8" width="384" height="384" rx="36"/>',46,46,24],
+  ["areia","A",'<path d="M8 340 Q110 316 210 340 T392 340 L392 392 L8 392 Z"/>',200,376,20],
+  ["alga-e","V",'<path d="M42 392 C28 342 58 322 44 274 C33 240 52 222 44 196 L74 196 C65 240 86 262 73 302 C63 336 79 362 73 392 Z"/>',57,302,18],
+  ["alga-d","V",'<path d="M330 392 C316 342 346 322 332 274 C321 240 340 222 332 196 L362 196 C353 240 374 262 361 302 C351 336 367 362 361 392 Z"/>',345,302,18],
+  ["cauda","E",'<path d="M122 200 L56 144 Q78 200 56 256 Z"/>',88,200,20],
+  ["corpo","L",'<path d="M108 200 Q168 126 262 146 Q332 162 340 200 Q332 238 262 254 Q168 274 108 200 Z"/>',188,166,26],
+  ["barriga","A",'<path d="M146 236 Q222 264 296 230 Q256 260 196 256 Q160 252 146 236 Z"/>',222,250,14],
+  ["nadadeira","X",'<path d="M198 212 Q206 168 246 176 Q244 216 198 212 Z"/>',222,196,18],
+  ["bolha1","B",'<circle cx="314" cy="98" r="19"/>',314,98,16],
+  ["bolha2","B",'<circle cx="350" cy="62" r="14"/>',350,62,14],
+  ["bolha3","B",'<circle cx="278" cy="58" r="12"/>',278,58,13],
+  ["estrela","R",'<path d="M128 326 L135 341 L151 342 L139 352 L143 368 L128 359 L113 368 L117 352 L105 342 L121 341 Z"/>',128,350,15],
+  ["concha","X",'<path d="M250 372 a32 26 0 0 1 64 0 Z"/>',282,362,17]
+], deco:'<circle cx="294" cy="186" r="10" fill="#3a2e4f"/><circle cx="297" cy="182" r="3.5" fill="#fff"/><path d="M318 214 q10 6 18 0" stroke="#3a2e4f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M150 152 q22 48 0 96 M262 148 q20 52 0 104" stroke="#3a2e4f" stroke-width="5" fill="none" stroke-linecap="round" opacity=".35"/><circle cx="268" cy="212" r="11" fill="#FFC2D4"/><path d="M282 346 v24 M264 352 l10 20 M300 352 l-10 20" stroke="#3a2e4f" stroke-width="4" stroke-linecap="round" opacity=".4"/>'},
+
+{ id:"cupcake", name:"Cupcake Doce", regions:[
+  ["fundo","R",'<rect x="8" y="8" width="384" height="384" rx="36"/>',46,46,24],
+  ["coracao1","X",'<path d="'+HEART+'" transform="translate(66 118) scale(.95)"/>',66,104,16],
+  ["coracao2","Z",'<path d="'+HEART+'" transform="translate(336 118) scale(.95)"/>',336,104,16],
+  ["coracao3","A",'<path d="'+HEART+'" transform="translate(340 214) scale(.8)"/>',340,202,15],
+  ["coracao4","B",'<path d="'+HEART+'" transform="translate(60 214) scale(.8)"/>',60,202,15],
+  ["prato","C",'<ellipse cx="200" cy="350" rx="130" ry="27"/>',200,354,20],
+  ["forminha","Z",'<path d="M130 238 L270 238 L250 342 Q200 356 150 342 Z"/>',200,308,24],
+  ["cobertura","B",'<path d="M118 234 C94 202 124 176 150 184 C144 150 178 130 200 146 C214 120 254 126 258 154 C288 150 304 186 286 206 C302 228 278 246 250 240 L150 240 C128 244 112 246 118 234 Z"/>',200,198,26],
+  ["cereja-e","E",'<circle cx="126" cy="150" r="17"/>',126,150,15],
+  ["cereja-d","E",'<circle cx="276" cy="150" r="17"/>',276,150,15],
+  ["cereja","E",'<circle cx="200" cy="114" r="27"/>',200,114,20],
+  ["folha","V",'<ellipse cx="238" cy="94" rx="22" ry="12" transform="rotate(-24 238 94)"/>',238,94,14]
+], deco:'<path d="M200 90 q6 -22 26 -28" stroke="#3a2e4f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M162 250 l8 88 M200 252 v92 M238 250 l-8 88" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"/><g stroke-width="6" stroke-linecap="round"><path d="M158 196 l12 -6" stroke="#FF5A5A"/><path d="M228 182 l12 6" stroke="#4DA3FF"/><path d="M196 222 l12 -6" stroke="#5BCB77"/><path d="M244 216 l12 -6" stroke="#FF9F45"/><path d="M146 222 l12 6" stroke="#9B7EDE"/></g><circle cx="190" cy="104" r="6" fill="#fff" opacity=".8"/><circle cx="176" cy="196" r="4.5" fill="#3a2e4f"/><circle cx="224" cy="196" r="4.5" fill="#3a2e4f"/><path d="M190 208 q10 8 20 0" stroke="#3a2e4f" stroke-width="4.5" fill="none" stroke-linecap="round"/>'},
+
+{ id:"foguete", name:"Foguete no Espaço", regions:[
+  ["espaco","X",'<rect x="8" y="8" width="384" height="384" rx="36"/>',46,46,24],
+  ["lua","A",'<circle cx="326" cy="78" r="37"/>',326,78,24],
+  ["estrela1","A",'<path d="'+STAR+'" transform="translate(70 92)"/>',70,92,15],
+  ["estrela2","B",'<path d="'+STAR+'" transform="translate(92 196) scale(.8)"/>',92,196,14],
+  ["estrela3","R",'<path d="'+STAR+'" transform="translate(320 196) scale(.8)"/>',320,196,14],
+  ["anel","R",'<ellipse cx="76" cy="324" rx="64" ry="17" transform="rotate(-16 76 324)"/>',36,342,14],
+  ["planeta","V",'<circle cx="76" cy="320" r="39"/>',76,320,24],
+  ["fogo-l","L",'<path d="M166 316 Q200 394 234 316 Q200 336 166 316 Z"/>',176,332,14],
+  ["fogo-a","A",'<path d="M183 322 Q200 368 217 322 Q200 334 183 322 Z"/>',200,344,14],
+  ["asa-e","E",'<path d="M160 236 Q110 282 118 328 Q148 312 166 290 Z"/>',140,292,18],
+  ["asa-d","E",'<path d="M240 236 Q290 282 282 328 Q252 312 234 290 Z"/>',260,292,18],
+  ["corpo","B",'<path d="M200 50 C246 96 256 172 245 254 Q200 272 155 254 C144 172 154 96 200 50 Z"/>',200,226,24],
+  ["ponta","E",'<path d="M200 50 C223 73 236 100 241 130 Q200 113 159 130 C164 100 177 73 200 50 Z"/>',200,94,20],
+  ["janela","Z",'<circle cx="200" cy="168" r="31"/>',200,168,22],
+  ["base","C",'<path d="M163 252 L237 252 L229 284 L171 284 Z"/>',200,269,16]
+], deco:'<circle cx="200" cy="168" r="40" fill="none" stroke="#3a2e4f" stroke-width="5" opacity=".35"/><circle cx="188" cy="156" r="7" fill="#fff" opacity=".85"/><circle cx="312" cy="64" r="8" fill="#e8a13a" opacity=".55"/><circle cx="340" cy="92" r="6" fill="#e8a13a" opacity=".55"/><circle cx="62" cy="306" r="9" fill="#2f9e57" opacity=".5"/><circle cx="92" cy="336" r="7" fill="#2f9e57" opacity=".5"/>'},
+
+{ id:"flor", name:"Florzinha do Jardim", regions:[
+  ["ceu","Z",'<rect x="8" y="8" width="384" height="384" rx="36"/>',196,40,22],
+  ["sol","A",'<circle cx="60" cy="62" r="35"/>',60,42,20],
+  ["nuvem","B",'<ellipse cx="298" cy="60" rx="53" ry="25"/>',298,60,22],
+  ["grama","V",'<path d="M8 322 Q110 298 210 322 T392 322 L392 392 L8 392 Z"/>',52,366,22],
+  ["caule","V",'<rect x="191" y="236" width="18" height="108" rx="9"/>',200,282,14],
+  ["folha-e","V",'<ellipse cx="156" cy="294" rx="36" ry="17" transform="rotate(-28 156 294)"/>',156,294,17],
+  ["folha-d","V",'<ellipse cx="246" cy="312" rx="36" ry="17" transform="rotate(28 246 312)"/>',246,312,17],
+  ["petala1","R",'<circle cx="200" cy="112" r="35"/>',200,112,22],
+  ["petala2","R",'<circle cx="252" cy="150" r="35"/>',252,150,22],
+  ["petala3","R",'<circle cx="232" cy="212" r="35"/>',232,212,22],
+  ["petala4","R",'<circle cx="168" cy="212" r="35"/>',168,212,22],
+  ["petala5","R",'<circle cx="148" cy="150" r="35"/>',148,150,22],
+  ["centro","A",'<circle cx="200" cy="168" r="38"/>',200,148,20],
+  ["caule-peq","V",'<rect x="87" y="292" width="11" height="48" rx="5"/>',92,326,12],
+  ["petala-p1","X",'<circle cx="92" cy="236" r="21"/>',92,236,15],
+  ["petala-p2","X",'<circle cx="124" cy="268" r="21"/>',124,268,15],
+  ["petala-p3","X",'<circle cx="92" cy="300" r="21"/>',92,300,15],
+  ["petala-p4","X",'<circle cx="60" cy="268" r="21"/>',60,268,15],
+  ["centro-peq","L",'<circle cx="92" cy="268" r="21"/>',92,268,16],
+  ["asa-e","Z",'<ellipse cx="306" cy="148" rx="27" ry="18" transform="rotate(-30 306 148)"/>',306,148,16],
+  ["asa-d","R",'<ellipse cx="352" cy="148" rx="27" ry="18" transform="rotate(30 352 148)"/>',352,148,16],
+  ["cogumelo-chapeu","E",'<path d="M270 346 a38 32 0 0 1 76 0 Z"/>',308,330,17],
+  ["cogumelo-pe","B",'<rect x="293" y="346" width="30" height="40" rx="11"/>',308,367,15]
+], deco:'<circle cx="186" cy="170" r="5" fill="#3a2e4f"/><circle cx="214" cy="170" r="5" fill="#3a2e4f"/><path d="M188 184 q12 10 24 0" stroke="#3a2e4f" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="172" cy="184" r="7" fill="#FFC2D4"/><circle cx="228" cy="184" r="7" fill="#FFC2D4"/><ellipse cx="329" cy="156" rx="7" ry="19" fill="#3a2e4f"/><circle cx="292" cy="328" r="7" fill="#fff"/><circle cx="326" cy="320" r="6" fill="#fff"/><circle cx="52" cy="56" r="4" fill="#3a2e4f"/><circle cx="68" cy="56" r="4" fill="#3a2e4f"/><path d="M52 68 q8 7 16 0" stroke="#3a2e4f" stroke-width="4" fill="none" stroke-linecap="round"/>'},
+
+{ id:"tartaruga", name:"Tartaruga do Mar", regions:[
+  ["mar","Z",'<rect x="8" y="8" width="384" height="384" rx="36"/>',46,46,24],
+  ["areia","A",'<path d="M8 342 Q110 318 210 342 T392 342 L392 392 L8 392 Z"/>',200,378,19],
+  ["bolha1","B",'<circle cx="62" cy="82" r="17"/>',62,82,15],
+  ["bolha2","B",'<circle cx="100" cy="50" r="12"/>',100,50,13],
+  ["bolha3","B",'<circle cx="342" cy="68" r="15"/>',342,68,14],
+  ["alga","V",'<path d="M40 392 C27 344 56 324 43 278 C33 246 50 230 43 208 L71 208 C63 248 83 268 71 306 C61 338 76 364 71 392 Z"/>',55,308,17],
+  ["cauda","V",'<path d="M100 256 L62 274 L100 292 Z"/>',84,274,14],
+  ["patinha-e","V",'<ellipse cx="128" cy="320" rx="31" ry="17"/>',128,320,16],
+  ["patinha-d","V",'<ellipse cx="260" cy="320" rx="31" ry="17"/>',260,320,16],
+  ["casco","V",'<path d="M94 274 a106 106 0 0 1 212 0 Z"/>',200,180,15],
+  ["mancha-e","A",'<circle cx="130" cy="242" r="23"/>',130,242,17],
+  ["mancha-d","A",'<circle cx="270" cy="242" r="23"/>',270,242,17],
+  ["casco-meio","X",'<ellipse cx="200" cy="224" rx="53" ry="38"/>',200,224,24],
+  ["barriga","A",'<path d="M102 274 L298 274 Q282 308 200 308 Q118 308 102 274 Z"/>',200,292,18],
+  ["cabeca","V",'<circle cx="332" cy="240" r="37"/>',332,220,18],
+  ["bochecha","R",'<circle cx="316" cy="256" r="12"/>',316,256,12],
+  ["estrela","R",'<path d="M128 330 L134 343 L148 344 L137 353 L141 367 L128 359 L115 367 L119 353 L108 344 L122 343 Z" transform="translate(-58 8)"/>',70,356,13],
+  ["concha","X",'<path d="M302 374 a30 24 0 0 1 60 0 Z"/>',332,364,16]
+], deco:'<circle cx="344" cy="238" r="8" fill="#3a2e4f"/><circle cx="347" cy="235" r="2.8" fill="#fff"/><path d="M338 256 q10 7 20 1" stroke="#3a2e4f" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M332 350 v22 M316 356 l9 18 M348 356 l-9 18" stroke="#3a2e4f" stroke-width="4" stroke-linecap="round" opacity=".4"/>'}
+];
+
+/* ================= estado / progresso ================= */
+var STORE_KEY = "letrinhas-no-celular-v1";
+var state = { stars:0, completed:{}, painted:{} };
+try {
+  var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved && typeof saved === "object") state = { stars:saved.stars|0, completed:saved.completed||{}, painted:saved.painted||{} };
+} catch(e) {}
+function save(){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e) {}
+  renderStars();
+}
+var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#FFB703" stroke="#E8890C" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+function $(id){ return document.getElementById(id); }
+function renderStars(){ $("starsPill").innerHTML = STAR_SVG + "<span>" + state.stars + "</span>"; }
+function addStars(n){ state.stars += n; save(); }
+function completedCount(){ return DRAWINGS.filter(function(d){ return state.completed[d.id]; }).length; }
+
+/* ================= som gentil (opcional) ================= */
+var audioCtx = null;
+function tone(freq, dur, delay){
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    var t = audioCtx.currentTime + (delay||0);
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + dur + 0.05);
+  } catch(e) {}
+}
+function soundGood(){ tone(660,.16,0); tone(880,.2,.1); }
+function soundTry(){ tone(330,.18,0); }
+function soundWin(){ [523,659,784,1046].forEach(function(f,i){ tone(f,.28,i*.13); }); }
+
+/* ================= confete e estrelinhas ================= */
+function confetti(n){
+  var box = $("confetti"), cols = ["#FFD93D","#FF8FAB","#4DA3FF","#5BCB77","#9B7EDE","#FF9F45"];
+  for (var i=0;i<(n||42);i++){
+    var b = document.createElement("div"); b.className = "confetti-bit";
+    var s = 7 + Math.random()*8;
+    b.style.cssText = "left:"+(Math.random()*100)+"%;width:"+s+"px;height:"+(s*.55)+"px;background:"+cols[i%cols.length]+
+      ";animation-duration:"+(1.7+Math.random()*1.4)+"s;animation-delay:"+(Math.random()*.35)+"s;transform:rotate("+(Math.random()*180)+"deg)";
+    box.appendChild(b);
+    (function(el){ setTimeout(function(){ el.remove(); }, 3800); })(b);
+  }
+}
+function sparkle(x, y){
+  for (var i=0;i<7;i++){
+    var s = document.createElement("div"); s.className = "spark"; s.innerHTML = STAR_SVG;
+    var ang = (Math.PI*2*i)/7 + Math.random()*.5, dist = 42 + Math.random()*36;
+    s.style.cssText = "left:"+x+"px;top:"+y+"px;width:24px;height:24px;--dx:"+(Math.cos(ang)*dist)+"px;--dy:"+(Math.sin(ang)*dist-16)+"px";
+    document.body.appendChild(s);
+    (function(el){ setTimeout(function(){ el.remove(); }, 850); })(s);
+  }
+}
+
+/* ================= navegação ================= */
+var currentScreen = "home";
+function show(name){
+  currentScreen = name;
+  ["home","gallery","paint","activities","game"].forEach(function(n){
+    $("screen-"+n).classList.toggle("active", n===name);
+  });
+  window.scrollTo(0,0);
+  if (name==="home") renderHome();
+  if (name==="gallery") renderGallery();
+  closeDrawer();
+}
+
+/* ================= SVG dos desenhos ================= */
+function drawingSVG(d, interactive){
+  var painted = state.painted[d.id] || {};
+  var out = '<svg viewBox="0 0 400 400" role="img" aria-label="'+d.name+'">';
+  d.regions.forEach(function(r){
+    var fill = painted[r[0]] ? COLOR_BY_CODE[painted[r[0]]].hex : "#FFFFFF";
+    var shape = r[2].replace("/>", ' class="region" data-region="'+r[0]+'" data-code="'+r[1]+'" fill="'+fill+'"/>');
+    out += shape;
+  });
+  out += '<g pointer-events="none">' + d.deco + '</g>';
+  d.regions.forEach(function(r){
+    var done = !!painted[r[0]];
+    out += '<text class="letter'+(done?" done":"")+'" data-letter="'+r[0]+'" x="'+r[3]+'" y="'+r[4]+'" font-size="'+(r[5]||24)+'">'+r[1]+'</text>';
+  });
+  out += "</svg>";
+  return out;
+}
+function renderHome(){
+  var done = completedCount();
+  $("heroProgress").textContent = done === 0
+    ? "Você ainda não completou nenhum desenho. Que tal começar pelo gatinho?"
+    : "Desenhos completos: " + done + " de " + DRAWINGS.length + "  •  Estrelas: " + state.stars;
+  $("homeStrip").innerHTML = DRAWINGS.slice(0,4).map(function(d){
+    return '<button class="draw-thumb" data-open="'+d.id+'">' +
+      (state.completed[d.id] ? '<span class="done-badge">&#10003;</span>' : "") +
+      drawingSVG(d,false) + "<span>"+d.name.split(" ")[0]+"</span></button>";
+  }).join("");
+  bindOpenButtons($("homeStrip"));
+}
+function renderGallery(){
+  $("gallery").innerHTML = DRAWINGS.map(function(d){
+    var painted = Object.keys(state.painted[d.id]||{}).length;
+    var status = state.completed[d.id] ? "Completo! Toque para ver ou repintar."
+      : painted ? "Em andamento: " + painted + " de " + d.regions.length + " partes."
+      : d.regions.length + " partes para pintar.";
+    return '<button class="g-card" data-open="'+d.id+'">' +
+      (state.completed[d.id] ? '<span class="done-badge">&#10003;</span>' : "") +
+      drawingSVG(d,false) + "<h3>"+d.name+"</h3><p>"+status+"</p></button>";
+  }).join("");
+  bindOpenButtons($("gallery"));
+}
+function bindOpenButtons(root){
+  Array.prototype.forEach.call(root.querySelectorAll("[data-open]"), function(b){
+    b.addEventListener("click", function(){ openDrawing(b.getAttribute("data-open")); });
+  });
+}
+
+/* ================= pintura ================= */
+var current = null, mode = "guided", selected = "A";
+function openDrawing(id){
+  current = DRAWINGS.filter(function(d){ return d.id===id; })[0] || DRAWINGS[0];
+  if (!state.painted[current.id]) state.painted[current.id] = {};
+  $("paintTitle").textContent = current.name;
+  $("stage").innerHTML = drawingSVG(current, true);
+  Array.prototype.forEach.call($("stage").querySelectorAll(".region"), function(el){
+    el.addEventListener("click", function(ev){ paintRegion(el, ev); });
+  });
+  resetZoom();
+  setFeedback("Escolha uma cor embaixo e toque numa parte do desenho. A letra mostra a cor certa!", "");
+  updateProgress(); renderPalette(); renderDrawerColors();
+  show("paint");
+}
+function setFeedback(msg, kind){
+  var f = $("feedback"); f.textContent = msg; f.className = "feedback" + (kind ? " "+kind : "");
+}
+function paintedCount(){ return Object.keys(state.painted[current.id]||{}).length; }
+function updateProgress(){
+  var total = current.regions.length, done = paintedCount();
+  $("progressFill").style.width = Math.round(done/total*100) + "%";
+  $("progressLabel").textContent = done + " de " + total + " partes pintadas";
+}
+function paintRegion(el, ev){
+  if (suppressClickUntil > Date.now()) return;
+  var regionId = el.getAttribute("data-region"), code = el.getAttribute("data-code");
+  var painted = state.painted[current.id];
+  if (mode === "guided" && selected !== code){
+    el.classList.remove("shake"); void el.getBoundingClientRect(); el.classList.add("shake");
+    var c = COLOR_BY_CODE[code];
+    setFeedback("Quase! Essa parte tem a letra " + code + ", de " + c.name + ". Toque na cor " + c.name + " e tente de novo!", "try");
+    soundTry(); hintSwatch(code);
+    return;
+  }
+  var wasPainted = !!painted[regionId];
+  painted[regionId] = selected;
+  el.setAttribute("fill", COLOR_BY_CODE[selected].hex);
+  if (regionId !== current.regions[0][0]){ el.classList.remove("pop"); void el.getBoundingClientRect(); el.classList.add("pop"); }
+  var letter = $("stage").querySelector('[data-letter="'+regionId+'"]');
+  if (letter) letter.classList.add("done");
+  save(); updateProgress(); renderPalette();
+  var x = ev && ev.clientX ? ev.clientX : window.innerWidth/2;
+  var y = ev && ev.clientY ? ev.clientY : window.innerHeight/2;
+  sparkle(x, y);
+  if (!wasPainted && paintedCount() >= current.regions.length){
+    completeDrawing();
+  } else {
+    setFeedback(mode === "guided"
+      ? "Isso aí! " + COLOR_BY_CODE[code].name + " é a cor da letra " + code + ". Muito bem!"
+      : "Que bonito! Você pintou de " + COLOR_BY_CODE[selected].name + ".", "good");
+    soundGood();
+  }
+}
+function completeDrawing(){
+  var firstTime = !state.completed[current.id];
+  state.completed[current.id] = true;
+  if (firstTime) state.stars += 3;
+  save(); soundWin(); confetti(60);
+  $("modalStars").innerHTML = STAR_SVG + STAR_SVG + STAR_SVG;
+  $("modalTitle").textContent = "Parabéns!";
+  $("modalText").textContent = firstTime
+    ? "Você completou o desenho " + current.name + " e ganhou 3 estrelas!"
+    : "Você completou o desenho " + current.name + " de novo. Ficou lindo!";
+  $("modalWrap").classList.add("open");
+  setFeedback("Parabéns! Desenho completo!", "good");
+}
+function hintSwatch(code){
+  var el = $("palette").querySelector('[data-swatch="'+code+'"]');
+  if (!el) return;
+  el.classList.remove("hint"); void el.offsetWidth; el.classList.add("hint");
+  el.scrollIntoView({behavior:"smooth", inline:"center", block:"nearest"});
+}
+function selectColor(code){
+  selected = code; renderPalette(); renderDrawerColors();
+  var c = COLOR_BY_CODE[code];
+  if (currentScreen === "paint")
+    setFeedback("Pincel " + c.name + " (letra " + code + "). Agora toque numa parte com a letra " + code + "!", "");
+}
+function renderPalette(){
+  $("palette").innerHTML = COLORS.map(function(c){
+    return '<button class="swatch'+(c.code===selected?" sel":"")+'" data-swatch="'+c.code+'" aria-label="Cor '+c.name+', letra '+c.code+'">' +
+      '<span class="dot" style="background:'+c.hex+'">'+c.code+'</span><span>'+c.name+'</span></button>';
+  }).join("");
+  Array.prototype.forEach.call($("palette").querySelectorAll("[data-swatch]"), function(b){
+    b.addEventListener("click", function(){ selectColor(b.getAttribute("data-swatch")); });
+  });
+}
+function renderLegend(){
+  $("legendGrid").innerHTML = COLORS.map(function(c){
+    return '<div class="legend-item"><span class="dot" style="background:'+c.hex+'">'+c.code+'</span><span>'+c.name+'</span></div>';
+  }).join("");
+}
+function setMode(m){
+  mode = m;
+  $("modeGuided").classList.toggle("on", m==="guided");
+  $("modeFree").classList.toggle("on", m==="free");
+  setFeedback(m==="guided"
+    ? "Modo guiado: pinte cada parte com a cor da letra dela."
+    : "Modo livre: pinte com qualquer cor, do seu jeitinho!", "");
+}
+
+/* ================= zoom + arrastar + pinça ================= */
+var zoom = { scale:1, x:0, y:0 }, suppressClickUntil = 0;
+function applyZoom(){
+  $("stage").style.transform = "translate("+zoom.x+"px,"+zoom.y+"px) scale("+zoom.scale+")";
+  $("zoomReset").textContent = "Zoom " + Math.round(zoom.scale*100) + "%";
+}
+function clampZoom(){
+  var vp = $("viewport"), w = vp.clientWidth, h = vp.clientHeight;
+  zoom.scale = Math.min(3.5, Math.max(1, zoom.scale));
+  zoom.x = Math.min(0, Math.max(w - w*zoom.scale, zoom.x));
+  zoom.y = Math.min(0, Math.max(h - h*zoom.scale, zoom.y));
+  if (zoom.scale === 1){ zoom.x = 0; zoom.y = 0; }
+}
+function setZoom(scale, cx, cy){
+  var vp = $("viewport"), rect = vp.getBoundingClientRect();
+  cx = (cx == null ? rect.width/2 : cx); cy = (cy == null ? rect.height/2 : cy);
+  var old = zoom.scale;
+  zoom.scale = Math.min(3.5, Math.max(1, scale));
+  var ratio = zoom.scale / old;
+  zoom.x = cx - (cx - zoom.x) * ratio;
+  zoom.y = cy - (cy - zoom.y) * ratio;
+  clampZoom(); applyZoom();
+}
+function resetZoom(){ zoom = {scale:1,x:0,y:0}; applyZoom(); }
+(function initZoomGestures(){
+  var vp = $("viewport"), pointers = {}, startDist = 0, startScale = 1, lastX = 0, lastY = 0, moved = 0;
+  vp.addEventListener("pointerdown", function(e){
+    pointers[e.pointerId] = {x:e.clientX, y:e.clientY};
+    lastX = e.clientX; lastY = e.clientY; moved = 0;
+    var pts = Object.values(pointers);
+    if (pts.length === 2){
+      startDist = Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
+      startScale = zoom.scale; suppressClickUntil = Date.now() + 280;
+    }
+  });
+  vp.addEventListener("pointermove", function(e){
+    if (!pointers[e.pointerId]) return;
+    pointers[e.pointerId] = {x:e.clientX, y:e.clientY};
+    var pts = Object.values(pointers), rect = vp.getBoundingClientRect();
+    if (pts.length === 2 && startDist > 0){
+      var dist = Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
+      var midX = (pts[0].x+pts[1].x)/2 - rect.left, midY = (pts[0].y+pts[1].y)/2 - rect.top;
+      setZoom(startScale * dist / startDist, midX, midY);
+      suppressClickUntil = Date.now() + 280; moved = 99;
+    } else if (pts.length === 1 && zoom.scale > 1){
+      var dx = e.clientX - lastX, dy = e.clientY - lastY;
+      moved += Math.abs(dx) + Math.abs(dy);
+      if (moved > 9){
+        zoom.x += dx; zoom.y += dy; clampZoom(); applyZoom();
+        suppressClickUntil = Date.now() + 350;
+      }
+      lastX = e.clientX; lastY = e.clientY;
+    }
+  });
+  function end(e){ delete pointers[e.pointerId]; if (Object.keys(pointers).length < 2) startDist = 0; }
+  vp.addEventListener("pointerup", end);
+  vp.addEventListener("pointercancel", end);
+  vp.addEventListener("wheel", function(e){
+    e.preventDefault();
+    var rect = vp.getBoundingClientRect();
+    setZoom(zoom.scale * (e.deltaY < 0 ? 1.12 : 0.89), e.clientX-rect.left, e.clientY-rect.top);
+  }, {passive:false});
+  $("zoomIn").addEventListener("click", function(){ setZoom(zoom.scale*1.35); });
+  $("zoomOut").addEventListener("click", function(){ setZoom(zoom.scale/1.35); });
+  $("zoomReset").addEventListener("click", resetZoom);
+})();
+
+/* ================= drawer ================= */
+function openDrawer(){ $("drawer").classList.add("open"); $("overlay").classList.add("open"); renderDrawerColors(); }
+function closeDrawer(){ $("drawer").classList.remove("open"); $("overlay").classList.remove("open"); }
+function renderDrawerColors(){
+  $("drawerColors").innerHTML = COLORS.map(function(c){
+    return '<button class="color-row'+(c.code===selected?" sel":"")+'" data-dcolor="'+c.code+'">' +
+      '<span class="dot" style="background:'+c.hex+'"></span><span class="cname">'+c.name+'</span>' +
+      '<span class="ccode">'+c.code+'</span></button>';
+  }).join("");
+  Array.prototype.forEach.call($("drawerColors").querySelectorAll("[data-dcolor]"), function(b){
+    b.addEventListener("click", function(){
+      selectColor(b.getAttribute("data-dcolor"));
+      closeDrawer();
+      if (currentScreen !== "paint" && current) show("paint");
+      else if (currentScreen !== "paint") show("gallery");
+    });
+  });
+}
+
+/* ================= atividades ================= */
+var LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+var SYLLABLES = [
+  {pre:"BO", ans:"LA", full:"BOLA", hint:"Você chuta e brinca no parque."},
+  {pre:"CA", ans:"SA", full:"CASA", hint:"É onde a gente mora."},
+  {pre:"GA", ans:"TO", full:"GATO", hint:"Faz miau e adora dormir."},
+  {pre:"PA", ans:"TO", full:"PATO", hint:"Nada na lagoa e faz quá-quá."},
+  {pre:"LU", ans:"A",  full:"LUA",  hint:"Brilha no céu à noite."},
+  {pre:"SO", ans:"L",  full:"SOL",  hint:"Esquenta o dia e ilumina tudo."},
+  {pre:"PE", ans:"IXE", full:"PEIXE", hint:"Nada no mar e no rio."},
+  {pre:"MA", ans:"MÃE", full:"MAMÃE", hint:"Cuida de você com carinho."},
+  {pre:"LI", ans:"VRO", full:"LIVRO", hint:"Tem histórias para ler."},
+  {pre:"FLOR", ans:"", full:"FLOR", hint:"Cresce no jardim e tem pétalas."}
+];
+SYLLABLES = SYLLABLES.filter(function(s){ return s.ans.length > 0; });
+var COUNT_SHAPES = [
+  {name:"estrelinhas", svg:'<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#FFB703" stroke="#3a2e4f" stroke-width="1.3" stroke-linejoin="round"/></svg>'},
+  {name:"corações", svg:'<svg viewBox="-40 -40 80 70"><path d="'+HEART+'" fill="#FF7AA8" stroke="#3a2e4f" stroke-width="3.5" stroke-linejoin="round"/></svg>'},
+  {name:"bolinhas", svg:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#4DA3FF" stroke="#3a2e4f" stroke-width="1.6"/></svg>'},
+  {name:"florzinhas", svg:'<svg viewBox="0 0 24 24"><g fill="#FF8FAB" stroke="#3a2e4f" stroke-width="1.2"><circle cx="12" cy="5.5" r="4"/><circle cx="18.5" cy="12" r="4"/><circle cx="12" cy="18.5" r="4"/><circle cx="5.5" cy="12" r="4"/></g><circle cx="12" cy="12" r="3.6" fill="#FFD93D" stroke="#3a2e4f" stroke-width="1.2"/></svg>'}
+];
+var PRAISE = ["Muito bem!","Isso aí!","Você conseguiu!","Que esperto!","Arrasou!","Perfeito!"];
+var game = null;
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+
+function startGame(type){
+  var titles = {letra:"Toque na letra certa", conta:"Conte os objetos", silaba:"Complete a sílaba"};
+  game = { type:type, round:0, total:5, earned:0, used:[] };
+  $("gameTitle").textContent = titles[type];
+  show("game");
+  nextRound();
+}
+function renderDots(){
+  var out = "";
+  for (var i=0;i<game.total;i++)
+    out += '<i class="'+(i<game.round?"done":i===game.round?"on":"")+'"></i>';
+  $("roundDots").innerHTML = out;
+}
+function nextRound(){
+  if (game.round >= game.total) return endGame();
+  renderDots();
+  if (game.type==="letra") roundLetter();
+  else if (game.type==="conta") roundCount();
+  else roundSyllable();
+}
+function optionsHTML(opts, cols){
+  return '<div class="options cols'+cols+'">' + opts.map(function(o){
+    return '<button class="opt" data-opt="'+o+'">'+o+'</button>';
+  }).join("") + '</div><div class="feedback" id="gameFeedback">Toque na resposta certa!</div>';
+}
+function bindOptions(answer, onCorrect){
+  var locked = false;
+  Array.prototype.forEach.call($("gameArea").querySelectorAll("[data-opt]"), function(b){
+    b.addEventListener("click", function(ev){
+      if (locked) return;
+      if (b.getAttribute("data-opt") === String(answer)){
+        locked = true;
+        b.classList.add("correct");
+        Array.prototype.forEach.call($("gameArea").querySelectorAll("[data-opt]"), function(o){
+          if (o!==b) o.classList.add("dim");
+        });
+        game.earned++; addStars(1); soundGood();
+        sparkle(ev.clientX||window.innerWidth/2, ev.clientY||window.innerHeight/2);
+        $("gameFeedback").textContent = pick(PRAISE) + " Você ganhou 1 estrela!";
+        $("gameFeedback").className = "feedback good";
+        setTimeout(function(){ game.round++; nextRound(); }, 1150);
+      } else {
+        b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong");
+        soundTry();
+        $("gameFeedback").textContent = "Quase! Olhe com calma e tente outra vez. Você consegue!";
+        $("gameFeedback").className = "feedback try";
+      }
+    });
+  });
+}
+function roundLetter(){
+  var target;
+  do { target = pick(LETTERS); } while (game.used.indexOf(target) >= 0);
+  game.used.push(target);
+  var opts = [target];
+  while (opts.length < 4){ var l = pick(LETTERS); if (opts.indexOf(l)<0) opts.push(l); }
+  $("gameArea").innerHTML =
+    '<div class="prompt-card"><p class="ask">Toque na letra</p><div class="prompt-big">'+target+'</div>' +
+    '<div class="prompt-hint">Procure a letra '+target+' aqui embaixo.</div></div>' + optionsHTML(shuffle(opts), 2);
+  bindOptions(target);
+}
+function roundCount(){
+  var n, shape = pick(COUNT_SHAPES);
+  do { n = 1 + Math.floor(Math.random()*9); } while (game.used.indexOf(n) >= 0);
+  game.used.push(n);
+  var opts = [n];
+  while (opts.length < 3){
+    var v = Math.max(1, Math.min(10, n + pick([-2,-1,1,2,3])));
+    if (opts.indexOf(v)<0) opts.push(v);
+  }
+  var items = "";
+  for (var i=0;i<n;i++) items += shape.svg;
+  $("gameArea").innerHTML =
+    '<div class="prompt-card"><p class="ask">Conte as '+shape.name+'. Quantas são?</p>' +
+    '<div class="count-stage">'+items+'</div></div>' + optionsHTML(shuffle(opts), 3);
+  bindOptions(n);
+}
+function roundSyllable(){
+  var item;
+  do { item = pick(SYLLABLES); } while (game.used.indexOf(item.full) >= 0);
+  game.used.push(item.full);
+  var pool = shuffle(SYLLABLES.map(function(s){ return s.ans; }).filter(function(a){ return a!==item.ans; }));
+  var opts = shuffle([item.ans, pool[0], pool[1]]);
+  $("gameArea").innerHTML =
+    '<div class="prompt-card"><p class="ask">Complete a palavra</p>' +
+    '<div class="prompt-big">'+item.pre+'<span class="blank">__</span></div>' +
+    '<div class="prompt-hint">'+item.hint+'</div></div>' + optionsHTML(opts, 3);
+  /* ao acertar, mostra a palavra inteira */
+  var origBind = bindOptions;
+  origBind(item.ans);
+  Array.prototype.forEach.call($("gameArea").querySelectorAll("[data-opt]"), function(b){
+    b.addEventListener("click", function(){
+      if (b.getAttribute("data-opt") === item.ans){
+        var big = $("gameArea").querySelector(".prompt-big");
+        if (big) big.innerHTML = item.full;
+      }
+    });
+  });
+}
+function endGame(){
+  renderDots(); soundWin(); confetti(55);
+  $("gameArea").innerHTML =
+    '<div class="end-card"><div class="end-stars">'+STAR_SVG+STAR_SVG+STAR_SVG+'</div>' +
+    '<h2>Parabéns!</h2><p>Você terminou a atividade e ganhou <b>'+game.earned+' estrelas</b>.<br>Total de estrelas: <b>'+state.stars+'</b></p>' +
+    '<button class="btn primary" id="btnAgain" style="width:100%">Jogar de novo</button>' +
+    '<button class="btn" id="btnGameHome" style="width:100%;margin-top:10px">Voltar para o início</button></div>';
+  $("btnAgain").addEventListener("click", function(){ startGame(game.type); });
+  $("btnGameHome").addEventListener("click", function(){ show("home"); });
+}
+
+/* ================= ações gerais ================= */
+function resetAll(){
+  if (!window.confirm("Zerar todo o progresso? Os desenhos pintados e as estrelas serão apagados.")) return;
+  state = { stars:0, completed:{}, painted:{} };
+  save(); closeDrawer();
+  if (current) openDrawing(current.id);
+  show("home");
+}
+$("btnMenu").addEventListener("click", openDrawer);
+$("btnColors").addEventListener("click", openDrawer);
+$("btnCloseDrawer").addEventListener("click", closeDrawer);
+$("overlay").addEventListener("click", closeDrawer);
+Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function(b){
+  b.addEventListener("click", function(){ show(b.getAttribute("data-nav")); });
+});
+$("cardPaint").addEventListener("click", function(){ show("gallery"); });
+$("cardAct").addEventListener("click", function(){ show("activities"); });
+$("btnBackGallery").addEventListener("click", function(){ show("gallery"); });
+$("btnBackAct").addEventListener("click", function(){ show("activities"); });
+$("modeGuided").addEventListener("click", function(){ setMode("guided"); });
+$("modeFree").addEventListener("click", function(){ setMode("free"); });
+$("btnRestartDraw").addEventListener("click", function(){
+  if (!current) return;
+  state.painted[current.id] = {};
+  delete state.completed[current.id];
+  save(); openDrawing(current.id);
+  setFeedback("Desenho limpinho! Vamos pintar de novo?", "");
+});
+$("btnNextDraw").addEventListener("click", function(){ show("gallery"); });
+$("modalNext").addEventListener("click", function(){ $("modalWrap").classList.remove("open"); show("gallery"); });
+$("modalStay").addEventListener("click", function(){ $("modalWrap").classList.remove("open"); });
+$("btnResetAllHome").addEventListener("click", resetAll);
+$("btnResetAllDrawer").addEventListener("click", resetAll);
+Array.prototype.forEach.call(document.querySelectorAll("[data-act]"), function(b){
+  b.addEventListener("click", function(){ startGame(b.getAttribute("data-act")); });
+});
+
+/* ================= início (com rotas por # para testar/compartilhar) ================= */
+renderStars(); renderLegend(); renderPalette(); renderDrawerColors();
+(function initRoute(){
+  var h = (location.hash || "").replace(/^#\/?/, "");
+  var parts = h.split("/");
+  if (parts[0] === "pintar" && parts[1]) openDrawing(parts[1]);
+  else if (parts[0] === "galeria") show("gallery");
+  else if (parts[0] === "atividades") show("activities");
+  else if (parts[0] === "atividade" && parts[1]) startGame(parts[1]);
+  else show("home");
+})();
+</script>
+</body>
+</html>
