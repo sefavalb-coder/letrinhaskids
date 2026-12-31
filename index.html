@@ -114,7 +114,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="p
       <h1>Do primeiro traçado à <span class="b">primeira leitura</span>, um passo de cada vez</h1>
       <p class="sub">O Kit Alfabetização + Caligrafia reúne <strong>140 páginas de atividades em PDF</strong>, organizadas na ordem certa de aprendizagem, para você imprimir em casa e fazer com seu filho em 15 minutinhos por dia — sem caçar folha solta na internet.</p>
       <p class="hero-price">De <s>R$ 29,90</s> por <strong>R$ 14,70</strong> <span>pagamento único · 10 centavos por atividade</span></p>
-      <a class="btn" href="https://pay.cakto.com.br/344g2ir_1550792">Quero o Kit Essencial por R$ 14,70</a>
+      <a class="btn" href="#planos">Quero o kit</a>
       <p class="hero-note">Produto digital em PDF · acesso imediato por e-mail · garantia de 7 dias · <a href="#planos">ver os dois planos</a></p>
     </div>
     <div class="hero-img">
@@ -165,7 +165,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="p
         </ul>
         <div class="price">
           <div class="from">De <s>R$ 61,90</s> por apenas</div>
-          <div class="now">R$ 37,00 <small>pagamento único</small></div>
+          <div class="now">R$ 27,90 <small>pagamento único</small></div>
           <div class="from">4 materiais a mais por R$ 22,30 de diferença</div>
         </div>
         <a class="btn" href="https://pay.cakto.com.br/swzn8yw_1559296">Quero o Kit Completo</a>
@@ -232,37 +232,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="p
 
 <div class="sticky"><a href="#planos">Ver os planos do kit</a></div>
 
-<div class="overlay" id="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
-  <div class="popup">
-    <button class="x" id="popupClose" aria-label="Fechar">✕</button>
-    <span class="kicker">Espera, só um instante!</span>
-    <h3 id="popupTitle">Leve o Kit Completo com desconto especial</h3>
-    <p>Você estava levando só o Essencial. Nesta tela, o Completo sai por menos:</p>
-    <ul>
-      <li>Tudo do Kit Essencial (140 páginas)</li>
-      <li>Matemática Inicial (24 páginas)</li>
-      <li>Planner + Rotina editável + 12 figurinhas</li>
-      <li>Plataforma interativa no celular</li>
-      <li>Kit Férias (28 páginas) — 206 páginas no total</li>
-    </ul>
-    <div class="pfrom">De <s>R$ 37,00</s> por apenas</div>
-    <div class="pnow">R$ 27,90</div>
-    <a class="btn" href="https://pay.cakto.com.br/3s9kx4m_1559323">Quero o Completo por R$ 27,90</a>
-    <a class="no" href="https://pay.cakto.com.br/344g2ir_1550792">Não, quero só o Essencial por R$ 14,70</a>
-  </div>
-</div>
 
-<script>
-(function(){
-  var overlay=document.getElementById('popup');
-  var buy=document.getElementById('buyEssencial');
-  var close=document.getElementById('popupClose');
-  buy.addEventListener('click',function(e){e.preventDefault();overlay.classList.add('open');});
-  close.addEventListener('click',function(){overlay.classList.remove('open');});
-  overlay.addEventListener('click',function(e){if(e.target===overlay)overlay.classList.remove('open');});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')overlay.classList.remove('open');});
-})();
-</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
