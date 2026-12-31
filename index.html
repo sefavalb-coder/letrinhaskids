@@ -242,5 +242,18 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="p
 
 
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+<script>
+(function(){
+  var q=new URLSearchParams(window.location.search);
+  var keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
+  var has=keys.some(function(k){return q.get(k);});
+  if(!has)return;
+  document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(function(a){
+    var u=new URL(a.href);
+    keys.forEach(function(k){var v=q.get(k);if(v)u.searchParams.set(k,v);});
+    a.href=u.toString();
+  });
+})();
+</script>
 </body>
 </html>
